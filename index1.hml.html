@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Street Food Website</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+
+    background-image: url('i4.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+h1 {
+    color: lch(99.51% 1.25 324.24);
+    transition: 0.3s;
+}
+h1:hover {
+    color: rgb(222, 120, 42);
+    letter-spacing: 2px;
+}
+
+/* Grid */
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+/* Food Box */
+.food {
+    background: rgba(255,255,255,0.9);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+    backdrop-filter: blur(5px);
+}
+
+/* Image */
+img {
+    width: 150px;
+    height: 100px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px black;
+}
+
+/* Heading */
+h3 {
+    transition: 0.3s;
+}
+h3:hover {
+    color: red;
+    transform: scale(1.1);
+}
+
+/* Paragraph */
+.food p {
+    font-size: 13px;
+    text-align: justify;
+}
+
+/* Button */
+button {
+    background: #1434c2;
+    color: white;
+    padding: 6px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: red;
+}
+
+/* Popup */
+#popup {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+}
+
+#orderForm {
+    background: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+</style>
+
+<script>
+function openLink(name){
+    window.open("https://www.google.com/search?q=" + name, "_blank");
+}
+
+function orderFood(name, price){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("foodName").value=name;
+    document.getElementById("price").value=price;
+}
+
+function closeForm(){
+    document.getElementById("popup").style.display="none";
+}
+
+function submitOrder(){
+    let n=document.getElementById("custName").value;
+    let f=document.getElementById("foodName").value;
+    let p=document.getElementById("price").value;
+    let a=document.getElementById("address").value;
+
+    alert("Order Placed!\n"+n+"\n"+f+"\n₹"+p+"\n"+a);
+    closeForm();
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>🍔 Street Food Website</h1>
+
+<p style="color: aliceblue;"> food is quick, tasty and affordable food available on streets. It includes pani puri, vada pav and many more. It is loved by everyone.</p>
+<hr>
+<div class="container">
+
+<!-- 20 ITEMS -->
+
+<div class="food"><h3>Pani Puri</h3><img src="p.jpg" onclick="openLink('Pani Puri')"><p>Famous Indian snack. Crispy puri filled with spicy water. Tangy and tasty. Loved by all. Very popular.</p><button onclick="orderFood('Pani Puri',30)">Order</button></div>
+
+<div class="food"><h3>Vada Pav</h3><img src="vada.jpg" onclick="openLink('Vada Pav')"><p>Mumbai street food. Spicy potato inside bun. Served with chutney. Cheap and tasty. Indian burger.</p><button onclick="orderFood('Vada Pav',20)">Order</button></div>
+
+<div class="food"><h3>Bhel Puri</h3><img src="bhel.jpg" onclick="openLink('Bhel Puri')"><p>Crispy snack. Made of puffed rice. Sweet and spicy. Light food. Popular at beaches.</p><button onclick="orderFood('Bhel Puri',40)">Order</button></div>
+
+<div class="food"><h3>Sev Puri</h3><img src="sev.jpg" onclick="openLink('Sev Puri')"><p>Crunchy chaat. Topped with sev. Sweet and spicy taste. Very tasty. Loved by youngsters.</p><button onclick="orderFood('Sev Puri',35)">Order</button></div>
+
+<div class="food"><h3>Pav Bhaji</h3><img src="pavbhaji.jpg" onclick="openLink('Pav Bhaji')"><p>Spicy vegetable curry. Served with butter pav. Rich taste. Popular dish. Loved in India.</p><button onclick="orderFood('Pav Bhaji',80)">Order</button></div>
+
+<div class="food"><h3>Dabeli</h3><img src="dabeli.jpg" onclick="openLink('Dabeli')"><p>Sweet and spicy snack. Stuffed bun. Contains chutney and peanuts. Unique taste. Very famous.</p><button onclick="orderFood('Dabeli',25)">Order</button></div>
+
+<div class="food"><h3>Misal Pav</h3><img src="misal.jpg" onclick="openLink('Misal Pav')"><p>Spicy curry dish. Served with pav. Maharashtrian food. Very hot and tasty. Famous breakfast.</p><button onclick="orderFood('Misal Pav',70)">Order</button></div>
+
+<div class="food"><h3>Samosa</h3><img src="samosa.jpg" onclick="openLink('Samosa')"><p>Fried snack. Filled with potato. Crispy outside. Soft inside. Very common food.</p><button onclick="orderFood('Samosa',15)">Order</button></div>
+
+<div class="food"><h3>Kachori</h3><img src="kachori.jpg" onclick="openLink('Kachori')"><p>Stuffed fried snack. Crispy and spicy. Popular in North India. Served with chutney. Tasty food.</p><button onclick="orderFood('Kachori',20)">Order</button></div>
+
+<div class="food"><h3>Chole Bhature</h3><img src="chole.jpg" onclick="openLink('Chole Bhature')"><p>Chickpea curry with bhature. Heavy meal. Spicy taste. Popular Punjabi dish. Loved by many.</p><button onclick="orderFood('Chole Bhature',90)">Order</button></div>
+
+<div class="food"><h3>Frankie</h3><img src="frankie.jpg" onclick="openLink('Frankie')"><p>Roll snack. Filled with veggies. Easy to eat. Street style food. Very popular.</p><button onclick="orderFood('Frankie',60)">Order</button></div>
+
+<div class="food"><h3>Momos</h3><img src="momos.jpg" onclick="openLink('Momos')"><p>Steamed dumplings. Served with chutney. Soft and tasty. Popular fast food. Loved by youth.</p><button onclick="orderFood('Momos',70)">Order</button></div>
+
+<div class="food"><h3>Noodles</h3><img src="noodles.jpg" onclick="openLink('Noodles')"><p>Chinese style food. Stir fried noodles. Spicy and tasty. Quick food. Popular snack.</p><button onclick="orderFood('Noodles',80)">Order</button></div>
+
+<div class="food"><h3>Manchurian</h3><img src="manchurian.jpg" onclick="openLink('Manchurian')"><p>Fried balls in sauce. Spicy taste. Indo-Chinese dish. Very famous. Loved by all.</p><button onclick="orderFood('Manchurian',90)">Order</button></div>
+
+<div class="food"><h3>Pizza</h3><img src="pizza.jpg" onclick="openLink('Pizza')"><p>Cheesy fast food. Italian dish. Loved worldwide. Topped with veggies. Very tasty.</p><button onclick="orderFood('Pizza',150)">Order</button></div>
+
+<div class="food"><h3>Sandwich</h3><img src="sandwich.jpg" onclick="openLink('Sandwich')"><p>Simple snack. Bread with filling. Quick and easy. Healthy option. Popular food.</p><button onclick="orderFood('Sandwich',50)">Order</button></div>
+
+<div class="food"><h3>Ice Cream</h3><img src="ice.jpg" onclick="openLink('Ice Cream')"><p>Cold dessert. Sweet taste. Many flavors. Loved by kids. Best in summer.</p><button onclick="orderFood('Ice Cream',40)">Order</button></div>
+
+<div class="food"><h3>Falooda</h3><img src="falooda.jpg" onclick="openLink('Falooda')"><p>Sweet drink dessert. Made with milk. Contains noodles and ice cream. Rich taste. Popular.</p><button onclick="orderFood('Falooda',60)">Order</button></div>
+
+<div class="food"><h3>Jalebi</h3><img src="jalebi.jpg" onclick="openLink('Jalebi')"><p>Sweet dish. Fried and dipped in syrup. Crispy and juicy. Very famous. Loved in India.</p><button onclick="orderFood('Jalebi',30)">Order</button></div>
+
+<div class="food"><h3>Golgappa</h3><img src="golgappa.jpg" onclick="openLink('Golgappa')"><p>Same as pani puri. Spicy water balls. Tangy taste. Popular snack. Loved by all.</p><button onclick="orderFood('Golgappa',30)">Order</button></div>
+
+</div>
+
+<!-- Popup -->
+<div id="popup">
+<div id="orderForm">
+<h2>Order Form</h2>
+Name:<br><input type="text" id="custName"><br><br>
+Food:<br><input type="text" id="foodName" readonly><br><br>
+Price:<br><input type="text" id="price" readonly><br><br>
+Address:<br><textarea id="address"></textarea><br><br>
+<button onclick="submitOrder()">Submit</button>
+<button onclick="closeForm()">Close</button>
+</div>
+</div>
+
+
+<div style="background:white; margin:20px; padding:20px; border-radius:10px; box-shadow:0 0 10px gray;">
+    <h2>About Street Food</h2>
+
+    <p>
+    Street food is one of the most popular types of food around the world. 
+    It is prepared and sold by vendors on streets and public places. 
+    Street food is loved because it is tasty, quick, and affordable for everyone.
+    </p>
+
+    <p>
+    In India, street food has a special place in people’s hearts. 
+    Foods like pani puri, vada pav, pav bhaji, and bhel puri are enjoyed daily by many people. 
+    Each region has its own unique street food with different flavors and styles.
+    </p>
+
+    <p>
+    Street food is not only about taste but also about culture and tradition. 
+    It brings people together and creates a joyful eating experience. 
+    It is an important part of Indian lifestyle.
+    </p>
+</div>
+
+<div style="margin:20px;">
+    <img src="i6.webp" 
+         style="width:400%;height: 400px;; max-width:500px; border-radius:15px; box-shadow:0 0 10px black; cursor:pointer;"
+         onclick="window.open('https://th.bing.com/th/i  d/OIP.MiIsUZflh4_gmfMmi69ZfQHaEK?w=89&h=89&c=1&rs=1&qlt=70&r=0&o=7&dpr=1.9&pid=InlineBlock&rm=3')">
+</div>
+
+<div style="background:white; margin:20px; padding:20px; border-radius:10px; box-shadow:0 0 10px gray;">
+    <h2>Contact Us</h2>
+
+    <p><b>Name:</b> Aishwarya Patil</p>
+    <p><b>Email:</b> aishwarya@gmail.com</p>
+    <p><b>Phone:</b> 9876543210</p>
+    <p><b>Location:</b> Nashik, Maharashtra</p>
+
+    <h3>Send Message</h3>
+    <input type="text" placeholder="Enter your name"><br><br>
+    <input type="email" placeholder="Enter your email"><br><br>
+    <textarea placeholder="Enter your message"></textarea><br><br>
+
+    <button onclick="alert('Message Sent!')">Send</button>
+</div>
+
+</body>
+</html>
